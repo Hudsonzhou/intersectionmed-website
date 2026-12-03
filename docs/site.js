@@ -17,8 +17,7 @@ document.addEventListener("click", event => {
   const link = event.target.closest("a[href]");
   if (!link) return;
   const href = link.getAttribute("href");
-  if (href === "https://wa.me/qr/TY3MLSWE4SS7D1") trackContact("whatsapp_click", "whatsapp");
-  else if (href === "mailto:intersectionmed@gmail.com") trackContact("email_click", "email");
+  if (href === "mailto:intersectionmed@gmail.com") trackContact("email_click", "email");
 });
 
 // Carry only known visit choices into the inquiry; never accept personal data from URLs.
@@ -104,7 +103,7 @@ if (inquiry) {
     send.disabled = true;
     send.textContent = "Verification Pending";
     inquiry.setAttribute("aria-busy", "true");
-    showStatus("pending", "Complete verification if prompted. This page cannot confirm email delivery. If verification fails, use WhatsApp or email.");
+    showStatus("pending", "Complete verification if prompted. This page cannot confirm email delivery. If verification fails, contact us by email.");
     edit.hidden = false;
     // Let the browser POST the original form directly from this page.
   };

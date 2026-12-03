@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-03 - Email-only contact channels
+
+- Remove WhatsApp links, QR section, metadata references and click handler across
+  all 32 generated pages. Replace shared contact CTAs with the company email.
+- Remove unused QR styling and asset; archive the asset outside the website repo.
+- Preserve the existing inquiry form, email fallback, map and response-time copy.
+- Remove the entire QR sidebar section so remaining sections flow without a gap.
+- Update the generator and add a regression check against retired contact links.
+- Static site validation, JavaScript syntax and analytics tests passed. No real
+  inquiry sent, no production deployment, and no claim of email delivery testing.
+
 ## 2026-10-27 - Contact source hotfix
 
 - Add FormSubmit's documented `_url` fallback with the fixed canonical Contact

@@ -12,9 +12,8 @@ ROOT = Path(sys.argv[1]).resolve()
 DATE = "2026-10-21"
 CONTENT_UPDATED = {name: "2026-10-23" for name in ("health-checkup-china.html", "dental-treatment-china.html", "medical-translation-shenzhen.html", "privacy.html")}
 CONTENT_UPDATED.update({name: "2026-10-27" for name in ("index.html", "contact.html", "privacy.html")})
-ASSET_VERSION = "20261027.1"
+ASSET_VERSION = "20261203.1"
 BASE = "https://intersectionmed.com/"
-WA = "https://wa.me/qr/TY3MLSWE4SS7D1"
 SCOPE = "IntersectionMed is not a hospital or healthcare provider and does not provide medical diagnosis, treatment, or medical advice. Medical decisions are made solely by licensed physicians and healthcare institutions."
 MUNICIPAL = "https://www.sz.gov.cn/en_szgov/life/hospitals/municipal/index.html"
 AIRPORT = "https://www.szairport.com/szairporten/index.shtml"
@@ -96,7 +95,7 @@ def scope():
 
 
 def cta(title="A short visit starts with a clear plan.", text="Tell us your dates, the appointment you are considering and the support you need. Discuss scope and coordination fees before confirming arrangements."):
-    return f'<section class="cta"><div class="wrap"><div><p class="eyebrow">Start with your questions</p><h2>{title}</h2><p>{text}</p><p class="response-note">Usually within 1-2 business days. No detailed medical records needed for an initial inquiry.</p></div><div class="cta-links"><a class="button" href="contact.html">Start an Inquiry</a><a class="text-link" href="{WA}" target="_blank" rel="noopener noreferrer">Contact on WhatsApp &rarr;</a></div></div></section>'
+    return f'<section class="cta"><div class="wrap"><div><p class="eyebrow">Start with your questions</p><h2>{title}</h2><p>{text}</p><p class="response-note">Usually within 1-2 business days. No detailed medical records needed for an initial inquiry.</p></div><div class="cta-links"><a class="button" href="contact.html">Start an Inquiry</a><a class="text-link" href="mailto:intersectionmed@gmail.com">Email Us &rarr;</a></div></div></section>'
 
 
 NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Services"), ("shenzhen.html", "Why Shenzhen"), ("guides.html", "Patient Guides"), ("contact.html", "Contact")]
@@ -157,7 +156,7 @@ def add(name, title, desc, body, kind="WebPage"):
     PAGES[name] = {"title": title, "desc": desc, "body": body, "kind": kind}
 
 
-home = f'''<div class="visual-home"><header class="hero home-hero"><div class="wrap"><p class="eyebrow">IntersectionMed &middot; Shenzhen, China</p><h1>Need Medical Care in Shenzhen?<br><span>We'll Help You Navigate It.</span></h1><p class="lead">Hospital appointments, English-Chinese interpretation and in-person assistance for international visitors planning a healthcare visit.</p><div class="actions"><a class="button" href="contact.html?intent=planning">Start My Inquiry</a><a class="button secondary" href="{WA}" target="_blank" rel="noopener noreferrer">Contact on WhatsApp</a></div><p class="hero-note">Healthcare coordination, not a hospital. Usually within 1-2 business days.</p></div></header>'''
+home = f'''<div class="visual-home"><header class="hero home-hero"><div class="wrap"><p class="eyebrow">IntersectionMed &middot; Shenzhen, China</p><h1>Need Medical Care in Shenzhen?<br><span>We'll Help You Navigate It.</span></h1><p class="lead">Hospital appointments, English-Chinese interpretation and in-person assistance for international visitors planning a healthcare visit.</p><div class="actions"><a class="button" href="contact.html?intent=planning">Start My Inquiry</a><a class="button secondary" href="mailto:intersectionmed@gmail.com">Email Us</a></div><p class="hero-note">Healthcare coordination, not a hospital. Usually within 1-2 business days.</p></div></header>'''
 home += visit_paths()
 home += band("Support around the appointment", '<div class="support-overview">' + ''.join(
     f'<article><h3><a href="{link}">{title}</a></h3><p>{description}</p></article>'
@@ -460,7 +459,7 @@ if not country_match:
     raise SystemExit("The existing country fallback was not found")
 country_fallback = re.sub(r'<option\b([^>]*)>(?!</option>)', r'<option\1></option>', country_match.group())
 contact = intro("Let's plan your Shenzhen visit.", "Ask about appointments, interpretation or in-person assistance. Share your travel dates and support needs; we will discuss availability, scope and coordination fees.")
-contact += f'<div class="wrap contact-top"><a class="button" href="{WA}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><a href="mailto:intersectionmed@gmail.com">Email IntersectionMed</a><p>Usually within 1-2 business days &middot; China Standard Time (UTC+8)</p></div>'
+contact += f'<div class="wrap contact-top"><a class="button" href="mailto:intersectionmed@gmail.com">Email IntersectionMed</a><p>Usually within 1-2 business days &middot; China Standard Time (UTC+8)</p></div>'
 contact += '''<section class="band"><div class="wrap contact-layout"><div class="contact-form">
 <h2>Start an inquiry</h2><p class="privacy-hint" id="privacy-hint">General planning information only. Please do not send passport numbers, payment details, medical records or imaging files.</p>
 <p id="local-preview-notice" class="form-status" data-state="error" hidden>Local file preview only. To submit, open <a href="https://intersectionmed.com/contact.html" target="_blank" rel="noopener noreferrer">the online Contact page</a> or use an HTTP preview. Entries are not transferred automatically.</p>
@@ -482,19 +481,18 @@ contact += '''<section class="band"><div class="wrap contact-layout"><div class=
 <div class="actions"><button class="button secondary" type="button" id="copy-draft">Copy message</button><a class="button" href="mailto:intersectionmed@gmail.com">Open email app</a></div></section>
 <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
 <div class="form-recovery"><button class="button secondary" id="edit-inquiry" type="button" hidden>Return to Editing</button></div>
-<p class="contact-fallback">Another way to reach us: <a href="''' + WA + '''" target="_blank" rel="noopener noreferrer">WhatsApp</a> or <a href="mailto:intersectionmed@gmail.com">intersectionmed@gmail.com</a>.</p></div>
+<p class="contact-fallback">Another way to reach us: <a href="mailto:intersectionmed@gmail.com">intersectionmed@gmail.com</a>.</p></div>
 <aside><section class="sidebar-section"><p class="eyebrow">After you get in touch</p><h2>Clarity before commitment.</h2><ol class="steps-list"><li>We review your dates and the support requested.</li><li>We reply with questions or the next coordination steps.</li><li>Discuss availability, scope and fees before confirming arrangements.</li></ol><p>Usually within 1-2 business days. English and Chinese support; other languages subject to availability.</p></section>
-<section class="sidebar-section"><div class="whatsapp-row"><div><h2>Prefer WhatsApp?</h2>''' + f'<a href="{WA}" target="_blank" rel="noopener noreferrer">Contact us on WhatsApp &rarr;</a>' + '''</div><img src="whatsapp-qr.png" width="112" height="112" alt="Scan to contact IntersectionMed on WhatsApp" loading="lazy"></div></section>
 <section class="sidebar-section"><h2>Based around Shenzhen</h2><p>Service-area map, not an office or an appointment location.</p><iframe class="contact-map" title="Google Map of the Shenzhen service area" src="https://www.google.com/maps?q=Shenzhen%2C%20China&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Shenzhen%2C%20China" target="_blank" rel="noopener noreferrer">Search and explore in Google Maps &rarr;</a></p></section>
 <p class="privacy-hint">For urgent symptoms or emergencies, contact local emergency services or an appropriate medical facility. This channel is for planned visits.</p></aside></div><div class="wrap">''' + scope() + '</div></section>'
-add("contact.html", "Contact IntersectionMed | Shenzhen Visit Support and Fees", "Discuss your Shenzhen appointment, interpretation, accompaniment and coordination fees. Contact IntersectionMed by WhatsApp, email or initial inquiry form.", contact, "ContactPage")
+add("contact.html", "Contact IntersectionMed | Shenzhen Visit Support and Fees", "Discuss your Shenzhen appointment, interpretation, accompaniment and coordination fees. Contact IntersectionMed by email or initial inquiry form.", contact, "ContactPage")
 
 privacy = intro("Privacy notice", "Information shared through the IntersectionMed website and initial inquiry channels.")
 privacy_sections = [
     ("Who to contact", p('IntersectionMed coordinates planned healthcare visits in Shenzhen. For questions about information you share with us, contact <a href="mailto:intersectionmed@gmail.com">intersectionmed@gmail.com</a>.')),
     ("Information in an initial inquiry", p("The form asks for your name, email, country or region of residence and a general description of the support requested. You may also provide language preferences and approximate travel dates. This information is used to respond and discuss coordination options.")),
     ("Sensitive documents", p("Do not submit passport numbers, payment details, full medical records or imaging through the website form or ordinary email. If records are needed for further coordination, first discuss which documents are necessary, who needs to receive them and an appropriate sharing channel.")),
-    ("Website and communication services", ul([f"Preparing an email inquiry creates a draft on this page only. Copying places its text on your device clipboard at your request. You choose when to send it from your email app. Only the web form option sends your entries to {provider} to process the inquiry and notify intersectionmed@gmail.com. The provider may store the submission. Verification opens in the current tab. Complete the provider's steps there; this website cannot verify submission acceptance or email delivery. Entries are not saved in browser storage by this website.", "Opening a WhatsApp link takes you to WhatsApp; communication there is also subject to its service and privacy terms.", "Pages that load Google Analytics use it for website usage, contact-channel clicks, submission attempts and local form errors. Custom interaction events do not read or send your name, email, country, medical details or message fields. Attempts and local errors are not confirmed email delivery or booked appointments. URL queries and fragments are excluded from our configured analytics location and referrer. Analytics does not load on local previews or when DNT or Global Privacy Control is enabled.", "The contact page embeds a Google Map, which requests content from Google when loaded."]) + p(f'You can read the <a href="{policy}" target="_blank" rel="noopener noreferrer">{provider} privacy information</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.')),
+    ("Website and communication services", ul([f"Preparing an email inquiry creates a draft on this page only. Copying places its text on your device clipboard at your request. You choose when to send it from your email app. Only the web form option sends your entries to {provider} to process the inquiry and notify intersectionmed@gmail.com. The provider may store the submission. Verification opens in the current tab. Complete the provider's steps there; this website cannot verify submission acceptance or email delivery. Entries are not saved in browser storage by this website.", "Pages that load Google Analytics use it for website usage, contact-channel clicks, submission attempts and local form errors. Custom interaction events do not read or send your name, email, country, medical details or message fields. Attempts and local errors are not confirmed email delivery or booked appointments. URL queries and fragments are excluded from our configured analytics location and referrer. Analytics does not load on local previews or when DNT or Global Privacy Control is enabled.", "The contact page embeds a Google Map, which requests content from Google when loaded."]) + p(f'You can read the <a href="{policy}" target="_blank" rel="noopener noreferrer">{provider} privacy information</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.')),
     ("Coordination and onward sharing", p("If you continue beyond an initial inquiry, clarify which information a hospital, interpreter or other service provider needs before sharing records. An inquiry alone is not a confirmed appointment or agreement to a care plan.")),
     ("Questions, corrections and deletion requests", p("Email us to ask about information submitted to IntersectionMed, request a correction or raise a deletion request. Identify the inquiry using minimal details; do not attach sensitive records to make the request. Handling depends on the information concerned and any applicable requirements.")),
 ]
@@ -540,7 +538,7 @@ def write_pages():
 <meta property="og:image:alt" content="Shenzhen Bay waterfront and skyline">
 <link rel="stylesheet" href="docs/site.css?v={ASSET_VERSION}">
 {analytics}
-<script src="docs/site.js?v={'20261107.4' if name == 'contact.html' else ASSET_VERSION}" defer></script>
+<script src="docs/site.js?v={ASSET_VERSION}" defer></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=True)}</script>
 </head>
 <body>

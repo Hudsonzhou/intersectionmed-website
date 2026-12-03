@@ -119,7 +119,7 @@ for asset in ('checkup', 'dental', 'digestive', 'tcm'):
 assert 'AI-generated service illustrations' in home and 'AI-generated illustration, not a partner clinic.' in home
 assert 'class="visual-process"' in home
 assert 'class="hero-image"' in home and 'fetchpriority="high"' in home
-assert 'srcset=' in home and '?v=20261027' in home
+assert 'srcset=' in home and '?v=20261203.1' in home
 assert 'Need Medical Care in Shenzhen?' in home and 'Why choose IntersectionMed?' in home
 assert 'Hospital Appointment Coordination' in home and 'class="header-inquiry"' in home
 contact = pages['contact.html'][0]
@@ -136,7 +136,9 @@ else:
     assert 'name="_captcha" value="true"' in contact
     assert contact.count('name="_url" value="https://intersectionmed.com/contact.html"') == 1
 assert 'privacy-consent' in contact and 'country-options' in contact
-assert 'https://wa.me/qr/TY3MLSWE4SS7D1' in contact
+assert 'mailto:intersectionmed@gmail.com' in contact
+for filename, (html, *_) in pages.items():
+    assert not re.search(r'whatsapp|wa\.me', html, re.I), f'Obsolete contact in {filename}'
 assert contact.count('type="submit"') == 1, 'There must be one native submit control'
 assert 'id="provider-submit" type="submit">Submit inquiry</button>' in contact
 assert 'id="prepare-email" type="button"' in contact, 'Email fallback must not intercept Enter or native submission'
